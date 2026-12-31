@@ -1,0 +1,73 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "URL publicada do PoorFlix (use a página Publish do projeto)"
+        required: false
+        default: "https://poorflix--preview.freemilk.app/"
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Ensure Android platform 34
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build debug APK
+        env:
+          SITE_URL: ${{ github.event.inputs.site_url || 'https://poorflix--preview.freemilk.app/' }}
+        run: |
+          cd android
+          gradle assembleDebug -PPOORFLIX_URL="$SITE_URL" --no-daemon --stacktrace
+
+      - name: Collect APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk PoorFlix-android.apk
+          ls -lh PoorFlix-android.apk
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: poorflix-android-apk
+          path: PoorFlix-android.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APK in the latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view apk-build >/dev/null 2>&1; then
+            gh release create apk-build --title "PoorFlix — APK Android" --notes "APK de depuração do PoorFlix. Baixe o arquivo PoorFlix-android.apk e instale no Android (permita a instalação de fontes desconhecidas). O app carrega o site publicado no FreeMilk; use Run ou Publish antes de abrir." --prerelease
+          fi
+          gh release upload apk-build PoorFlix-android.apk --clobber

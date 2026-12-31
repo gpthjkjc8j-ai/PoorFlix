@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+def siteUrl = (project.findProperty('POORFLIX_URL') ?: 'https://poorflix--preview.freemilk.app/').toString()
+def escapedSiteUrl = siteUrl.replace('\\', '\\\\').replace('"', '\\"')
+
+android {
+    namespace 'app.poorflix'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.poorflix'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'SITE_URL', '"' + escapedSiteUrl + '"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}

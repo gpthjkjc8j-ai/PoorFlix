@@ -1,0 +1,52 @@
+{
+  "id": "./",
+  "name": "PoorFlix — Cinema livre",
+  "short_name": "PoorFlix",
+  "description": "Streaming gratuito e legal de filmes em domínio público e licenças abertas, em português e inglês, com upscaling por IA no seu aparelho.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0C1A21",
+  "theme_color": "#0C1A21",
+  "categories": ["entertainment", "video", "movies"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Explorar o acervo",
+      "short_name": "Explorar",
+      "description": "Buscar entre milhares de filmes livres",
+      "url": "./#/explorar",
+      "icons": [{ "src": "./assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Minha lista",
+      "short_name": "Minha lista",
+      "description": "Continuar assistindo e sua lista",
+      "url": "./#/minha-lista",
+      "icons": [{ "src": "./assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

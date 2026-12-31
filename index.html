@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PoorFlix — Cinema livre, grátis e legal</title>
+  <meta name="description" content="PoorFlix: streaming gratuito e legal de filmes em domínio público e licenças abertas, em português e inglês, com upscaling por IA no seu aparelho.">
+  <meta name="theme-color" content="#0C1A21" id="meta-theme-color">
+  <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PoorFlix">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-maskable.svg">
+  <link rel="preload" href="./assets/fonts/gloock-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fonts/onest-500.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="stylesheet" href="./styles/player.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <div id="offline-banner" class="offline-banner" role="status" hidden></div>
+
+  <div id="app" class="app">
+    <header id="topbar" class="topbar"></header>
+    <main id="main" class="main" tabindex="-1">
+      <div class="boot" role="status">
+        <span class="boot__reel" aria-hidden="true"></span>
+        <p>PoorFlix</p>
+      </div>
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <nav id="tabbar" class="tabbar" aria-label="Navegação"></nav>
+  </div>
+
+  <div id="player-root" hidden></div>
+  <div id="overlay-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">
+      <h1>PoorFlix</h1>
+      <p>O PoorFlix precisa de JavaScript para tocar os filmes. Ative o JavaScript no seu navegador e recarregue a página.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

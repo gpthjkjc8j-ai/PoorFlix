@@ -1,0 +1,13 @@
+{
+  "name": "poorflix",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PoorFlix — cinema livre, grátis e legal. Streaming de filmes em domínio público e licenças abertas.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

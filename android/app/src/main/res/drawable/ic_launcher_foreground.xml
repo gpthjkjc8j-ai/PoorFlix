@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Coral dot (projector light) -->
+    <path
+        android:fillColor="#FF6B52"
+        android:pathData="M84,18 a6,6 0 1,0 0,12 a6,6 0 1,0 0,-12 z" />
+    <!-- Amber cinema ticket -->
+    <path
+        android:fillColor="#F5B942"
+        android:pathData="M36,32 L72,32 A14,14 0 0,1 86,46 L86,64 A14,14 0 0,1 72,78 L36,78 A14,14 0 0,1 22,64 L22,46 A14,14 0 0,1 36,32 Z" />
+    <!-- Dark play triangle -->
+    <path
+        android:fillColor="#0C1A21"
+        android:pathData="M47,43 L47,67 L67,55 Z" />
+    <!-- Mint underline -->
+    <path
+        android:fillColor="#58D9C1"
+        android:pathData="M30,86 L78,86 A2,2 0 0,1 78,90 L30,90 A2,2 0 0,1 30,86 Z" />
+</vector>
