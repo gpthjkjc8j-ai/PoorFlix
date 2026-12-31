@@ -6,7 +6,7 @@ on:
       site_url:
         description: "URL publicada do PoorFlix (use a página Publish do projeto)"
         required: false
-        default: "https://poorflix--preview.freemilk.app/"
+        default: "https://poorflix-radj--preview.freemilk.app/"
   push:
     branches: [main]
     paths:
@@ -50,7 +50,7 @@ jobs:
 
       - name: Build debug APK
         env:
-          SITE_URL: ${{ github.event.inputs.site_url || 'https://poorflix--preview.freemilk.app/' }}
+          SITE_URL: ${{ github.event.inputs.site_url || 'https://poorflix-radj--preview.freemilk.app/' }}
         run: |
           cd android
           gradle assembleDebug -PPOORFLIX_URL="$SITE_URL" --no-daemon --stacktrace

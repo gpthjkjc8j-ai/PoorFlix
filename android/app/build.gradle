@@ -2,7 +2,7 @@ plugins {
     id 'com.android.application'
 }
 
-def siteUrl = (project.findProperty('POORFLIX_URL') ?: 'https://poorflix--preview.freemilk.app/').toString()
+def siteUrl = (project.findProperty('POORFLIX_URL') ?: 'https://poorflix-radj--preview.freemilk.app/').toString()
 def escapedSiteUrl = siteUrl.replace('\\', '\\\\').replace('"', '\\"')
 
 android {

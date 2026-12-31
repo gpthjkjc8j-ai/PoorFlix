@@ -64,10 +64,14 @@ public class MainActivity extends Activity {
         // O APK tenta primeiro a URL configurada (pré-visualização) e, se ela
         // ainda não estiver publicada, tenta automaticamente o link público.
         String primary = BuildConfig.SITE_URL;
-        String secondary = primary.contains("--preview")
-                ? primary.replace("--preview", "")
-                : primary.replace(".freemilk.app", "--preview.freemilk.app");
-        candidateUrls = secondary.equals(primary) ? new String[]{primary} : new String[]{primary, secondary};
+        java.util.LinkedHashSet<String> urls = new java.util.LinkedHashSet<>();
+        urls.add(primary);
+        if (primary.contains("--preview")) urls.add(primary.replace("--preview", ""));
+        else if (primary.contains(".freemilk.app")) urls.add(primary.replace(".freemilk.app", "--preview.freemilk.app"));
+        // Alternativas genéricas, caso o link público use outro endereço do FreeMilk.
+        urls.add("https://poorflix.freemilk.app/");
+        urls.add("https://poorflix--preview.freemilk.app/");
+        candidateUrls = urls.toArray(new String[0]);
         allowedHosts = new java.util.HashSet<>();
         for (String candidate : candidateUrls) {
             String host = Uri.parse(candidate).getHost();

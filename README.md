@@ -67,7 +67,7 @@ No FreeMilk: toque em **Run** para publicar a pré-visualização e abrir no nav
 ## App Android
 
 1. Publique o site (Run ou Publish) e copie o link.
-2. Envie o projeto para o GitHub e abra **Actions → Android APK → Run workflow**, informando o link em `site_url` (o padrão é a pré-visualização `https://poorflix--preview.freemilk.app/`).
+2. Envie o projeto para o GitHub e abra **Actions → Android APK → Run workflow**, informando o link em `site_url` (o padrão é a pré-visualização `https://poorflix-radj--preview.freemilk.app/`).
 3. Baixe o artefato `poorflix-android-debug` (APK de debug instalável, `app-debug.apk`).
 
 Para compilar localmente: `cd android && gradle assembleDebug -PPOORFLIX_URL="https://seu-link/"`.
