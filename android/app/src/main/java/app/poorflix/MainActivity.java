@@ -44,7 +44,9 @@ public class MainActivity extends Activity {
     private View customView;
     private WebChromeClient.CustomViewCallback customViewCallback;
     private FrameLayout fullscreenContainer;
-    private String allowedHost;
+    private String[] candidateUrls;
+    private int candidateIndex = 0;
+    private java.util.Set<String> allowedHosts;
 
     private String pendingDownloadUrl;
     private String pendingDownloadUserAgent;
@@ -59,8 +61,18 @@ public class MainActivity extends Activity {
         window.setStatusBarColor(Color.parseColor(BG));
         window.setNavigationBarColor(Color.parseColor(BG));
 
-        Uri site = Uri.parse(BuildConfig.SITE_URL);
-        allowedHost = site.getHost();
+        // O APK tenta primeiro a URL configurada (pré-visualização) e, se ela
+        // ainda não estiver publicada, tenta automaticamente o link público.
+        String primary = BuildConfig.SITE_URL;
+        String secondary = primary.contains("--preview")
+                ? primary.replace("--preview", "")
+                : primary.replace(".freemilk.app", "--preview.freemilk.app");
+        candidateUrls = secondary.equals(primary) ? new String[]{primary} : new String[]{primary, secondary};
+        allowedHosts = new java.util.HashSet<>();
+        for (String candidate : candidateUrls) {
+            String host = Uri.parse(candidate).getHost();
+            if (host != null) allowedHosts.add(host.toLowerCase(java.util.Locale.ROOT));
+        }
 
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor(BG));
@@ -98,9 +110,10 @@ public class MainActivity extends Activity {
                 if (scheme == null) return false;
                 if ("http".equals(scheme) || "https".equals(scheme)) {
                     String host = uri.getHost();
-                    if (host != null && allowedHost != null
-                            && (host.equalsIgnoreCase(allowedHost) || host.equalsIgnoreCase("www." + allowedHost))) {
-                        return false;
+                    if (host != null && allowedHosts != null) {
+                        String normalizedHost = host.toLowerCase(java.util.Locale.ROOT);
+                        if (normalizedHost.startsWith("www.")) normalizedHost = normalizedHost.substring(4);
+                        if (allowedHosts.contains(normalizedHost)) return false;
                     }
                     openExternal(uri);
                     return true;
@@ -112,7 +125,16 @@ public class MainActivity extends Activity {
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request != null && request.isForMainFrame()) showOfflinePage();
+                if (request != null && request.isForMainFrame()) handleLoadFailure();
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                // A página "Site not found" do FreeMilk responde 200; detectamos pelo título.
+                String title = view.getTitle();
+                if (title != null && title.toLowerCase(java.util.Locale.ROOT).contains("site not found")) {
+                    handleLoadFailure();
+                }
             }
         });
 
@@ -162,7 +184,17 @@ public class MainActivity extends Activity {
             }
         });
 
-        webView.loadUrl(BuildConfig.SITE_URL);
+        webView.loadUrl(candidateUrls[0]);
+    }
+
+    private void handleLoadFailure() {
+        if (webView == null) return;
+        if (candidateIndex < candidateUrls.length - 1) {
+            candidateIndex += 1;
+            webView.loadUrl(candidateUrls[candidateIndex]);
+        } else {
+            showOfflinePage();
+        }
     }
 
     private void openExternal(Uri uri) {
@@ -221,6 +253,7 @@ public class MainActivity extends Activity {
     }
 
     private void showOfflinePage() {
+        candidateIndex = 0;
         String base = BuildConfig.SITE_URL;
         String escaped = base.replace("\\", "\\\\").replace("'", "\\'");
         String html = "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">"
